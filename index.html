@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestão Escolar</title>
+  <meta name="application-name" content="Gestão Escolar">
+  <meta name="apple-mobile-web-app-title" content="Gestão Escolar">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1E3A8A">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #1E3A8A; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+    #aviso { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+             color: #fff; text-align: center; padding: 24px; background: linear-gradient(160deg, #0c326f, #1351b4 60%, #2f7ae0); }
+    #aviso img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+    #aviso p { margin: 0; max-width: 420px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div id="aviso"><img src="icone-192.png" alt=""><p id="msg">Carregando…</p></div>
+  <iframe id="app" title="Gestão Escolar" allow="clipboard-write; clipboard-read" style="visibility:hidden"></iframe>
+  <script>
+    // ==== PREENCHA UMA ÚNICA VEZ: endereço do seu Web App do Google Apps Script (termina em /exec) ====
+    const APP_URL = 'https://script.google.com/macros/s/AKfycbyiMgpQnl5nXvWzwQnpOfznlNwI39-qWWpgg19iAKRmbdPcqxkcCFKuLEw_vEvFQ16m/exec';
+    // ================================================================================================
+    const msg = document.getElementById('msg'), fr = document.getElementById('app');
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(APP_URL)) {
+      msg.textContent = 'Falta configurar o endereço do sistema: abra o arquivo index.html e cole a URL do Web App em APP_URL.';
+    } else {
+      // repassa o que vier depois do "?" (ex.: link pessoal ?t=...) e o "#" para o sistema
+      fr.src = APP_URL + location.search + location.hash;
+      fr.addEventListener('load', () => { document.getElementById('aviso').style.display = 'none'; fr.style.visibility = 'visible'; });
+      setTimeout(() => { if (fr.style.visibility === 'hidden') msg.textContent = 'O sistema está demorando para abrir. Aguarde ou recarregue a página.'; }, 15000);
+    }
+  </script>
+</body>
+</html>

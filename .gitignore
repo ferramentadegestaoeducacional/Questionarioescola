@@ -1,0 +1,14 @@
+# Nunca envie dados de escolas, planilhas ou exportações para o repositório
+*.xlsx
+*.xls
+*.csv
+Backup_*
+RelacaoTurmaEscola_*
+RelacaoAlunoEscola_*
+RelacaoProfissionalEscola_*
+Aspectos_Infraestrutura_*
+# arquivos do sistema operacional e de ferramentas
+.DS_Store
+Thumbs.db
+.clasp.json
+node_modules/
