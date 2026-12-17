@@ -1,6 +1,6 @@
 {
   "name": "Sistema de Gestão Educacional e Relatórios",
-  "short_name": "Gestão Escolar",
+  "short_name": "Questionário escola",
   "description": "Ferramenta de apoio ao preenchimento do Questionário de Escola e a relatórios escolares.",
   "lang": "pt-BR",
   "start_url": "./",
